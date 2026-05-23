@@ -1,0 +1,114 @@
+📊 Системная информация
+CPU
+python
+psutil.cpu_times(percpu=False)          # время CPU в разных режимах
+psutil.cpu_percent(interval=1, percpu=False)  # процент использования CPU
+psutil.cpu_count(logical=True)          # количество ядер CPU
+psutil.cpu_stats()                      # статистика CPU (переключения, прерывания)
+psutil.cpu_freq()                       # текущая частота CPU
+psutil.cpu_times_percent(interval=1)    # процент времени в разных режимах
+Память
+python
+psutil.virtual_memory()                 # информация об ОЗУ
+psutil.swap_memory()                    # информация о swap-разделе
+Диски
+python
+psutil.disk_partitions(all=False)       # список всех разделов диска
+psutil.disk_usage(path)                 # использование диска по пути
+psutil.disk_io_counters(perdisk=False)  # операции ввода-вывода дисков
+Сеть
+python
+psutil.net_io_counters(pernic=False)    # сетевой ввод-вывод
+psutil.net_connections(kind='inet')     # сетевые соединения
+psutil.net_if_addrs()                   # IP-адреса интерфейсов
+psutil.net_if_stats()                   # статус сетевых интерфейсов
+Другое
+python
+psutil.users()                          # активные пользователи
+psutil.boot_time()                      # время загрузки системы (timestamp)
+psutil.sensors_temperatures()           # температура (сенсоры)
+psutil.sensors_battery()                # состояние батареи
+psutil.sensors_fans()                   # скорость вентиляторов
+🔄 Управление процессами
+Функции для работы с процессами
+python
+psutil.pids()                           # список всех PID
+psutil.pid_exists(pid)                  # проверка существования процесса
+psutil.process_iter()                   # итератор по всем процессам
+psutil.wait_procs(procs, timeout)       # ожидание завершения процессов
+Класс psutil.Process(pid=None)
+python
+p = psutil.Process()                    # текущий процесс
+p = psutil.Process(1234)                # процесс с PID 1234
+
+# Основные методы
+p.pid                                   # PID процесса
+p.ppid()                                # родительский PID
+p.name()                                # имя процесса
+p.exe()                                 # путь к исполняемому файлу
+p.cmdline()                             # командная строка
+p.create_time()                         # время создания
+p.status()                              # статус (running, sleeping и т.д.)
+p.cwd()                                 # текущая рабочая директория
+p.username()                            # владелец процесса
+p.terminal()                            # терминал (Unix)
+
+# Ресурсы
+p.cpu_times()                           # время CPU процесса
+p.cpu_percent(interval=0.1)             # процент CPU
+p.memory_info()                         # информация о памяти
+p.memory_percent()                      # процент памяти
+p.io_counters()                         # операции ввода-вывода
+p.open_files()                          # открытые файлы
+p.connections()                         # сетевые соединения
+p.threads()                             # потоки процесса
+p.num_threads()                         # количество потоков
+p.num_fds()                             # количество файловых дескрипторов (Unix)
+
+# Управление
+p.nice(value=None)                      # приоритет (nice)
+p.ionice(ioclass=None, value=None)      # приоритет I/O
+p.cpu_affinity(cpus=None)               # привязка к ядрам CPU
+p.rlimit(resource, limits=None)         # ограничения ресурсов (Unix)
+p.suspend()                             # приостановить процесс
+p.resume()                              # возобновить процесс
+p.terminate()                           # завершить процесс (SIGTERM)
+p.kill()                                # принудительно завершить (SIGKILL)
+p.wait(timeout=None)                    # ожидание завершения
+p.send_signal(signal)                   # отправить сигнал
+p.is_running()                          # проверка, запущен ли процесс
+
+# Информация
+p.as_dict(attrs=None)                   # словарь с атрибутами
+p.parent()                              # родительский процесс
+p.children(recursive=False)             # дочерние процессы
+p.environ()                             # переменные окружения
+Класс psutil.Popen
+python
+psutil.Popen(['command', 'arg1'])       # аналог subprocess.Popen с функционалом psutil
+📌 Константы статусов
+Статусы процессов
+python
+psutil.STATUS_RUNNING          # выполняется
+psutil.STATUS_SLEEPING         # спит
+psutil.STATUS_DISK_SLEEP       # ждет диск
+psutil.STATUS_STOPPED          # остановлен
+psutil.STATUS_ZOMBIE           # зомби
+psutil.STATUS_DEAD             # мертв
+psutil.STATUS_IDLE             # бездействует
+psutil.STATUS_LOCKED           # заблокирован
+psutil.STATUS_WAITING          # ожидает
+Состояния соединений
+python
+psutil.CONN_ESTABLISHED         # установлено
+psutil.CONN_SYN_SENT            # отправлен SYN
+psutil.CONN_SYN_RECV            # получен SYN
+psutil.CONN_FIN_WAIT1           # ожидание FIN
+psutil.CONN_FIN_WAIT2           # ожидание FIN 2
+psutil.CONN_TIME_WAIT           # ожидание времени
+psutil.CONN_CLOSE               # закрыто
+psutil.CONN_CLOSE_WAIT          # ожидание закрытия
+psutil.CONN_LAST_ACK            # последний ACK
+psutil.CONN_LISTEN              # прослушивание
+psutil.CONN_CLOSING             # закрывается
+psutil.CONN_NONE                # без соединения

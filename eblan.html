@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эпичный вход • unicode / 123</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0d001a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        /* ===== ФИОЛЕТОВЫЙ СВЕТ НА ФОНЕ ===== */
+        .scene {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(ellipse at 30% 40%, #2e004f 0%, #0d001a 55%, #000000 100%);
+        }
+
+        /* Фиолетовый свет — большое пятно */
+        .purple-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(180, 70, 255, 0.5) 0%, rgba(120, 0, 220, 0.2) 40%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: purplePulse 4s ease-in-out infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Второй слой света */
+        .purple-glow-2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(200, 100, 255, 0.45) 0%, rgba(100, 0, 200, 0.15) 45%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(70px);
+            top: 40%;
+            left: 55%;
+            transform: translate(-50%, -50%);
+            animation: purplePulse2 6s ease-in-out infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes purplePulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 0.5;
+            }
+        }
+        @keyframes purplePulse2 {
+            0% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0.9;
+            }
+        }
+
+        /* ===== ФОРМА ЛОГИНА ===== */
+        .login-card {
+            background: rgba(20, 10, 35, 0.2);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(180, 130, 255, 0.25);
+            border-radius: 32px;
+            padding: 45px 35px 35px;
+            width: 380px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(200, 160, 255, 0.1) inset,
+                0 0 80px rgba(160, 80, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 10;
+            position: relative;
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Заголовок */
+        .login-title {
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #d9b3ff, #a64dff, #e6ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 0 20px #a64dff);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #c9a9ff;
+            font-weight: 500;
+            margin-left: 6px;
+        }
+
+        /* ПРОЗРАЧНЫЕ ПОЛЯ ВВОДА */
+        .input-group input {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(200, 160, 255, 0.4);
+            border-radius: 18px;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            color: #f0e6ff;
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(210, 180, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .input-group input:focus {
+            border-color: #c27aff;
+            box-shadow: 0 0 30px rgba(170, 80, 255, 0.6), 0 0 0 2px rgba(180, 100, 255, 0.25);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .login-btn {
+            background: rgba(60, 20, 100, 0.3);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(200, 150, 255, 0.5);
+            color: #e6d5ff;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            padding: 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn:hover {
+            background: rgba(120, 40, 200, 0.45);
+            border-color: #d4aaff;
+            box-shadow: 0 0 45px #a64dffcc;
+            color: white;
+            letter-spacing: 7px;
+        }
+
+        .error-msg {
+            color: #ff8f8f;
+            text-align: center;
+            font-size: 0.85rem;
+            min-height: 22px;
+            letter-spacing: 1px;
+            transition: 0.2s;
+            text-shadow: 0 0 12px #ff5555;
+        }
+
+        /* ===== МЕНЮШКА (скрыта изначально) ===== */
+        .menu-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 420px;
+            background: rgba(20, 10, 35, 0.25);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            border-radius: 60px 20px 60px 20px;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            z-index: 20;
+            transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 80px #ffbb00aa, 0 0 150px rgba(180, 100, 255, 0.3);
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .menu-container.explode-active {
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: auto;
+            opacity: 1;
+        }
+
+        .menu-item {
+            background: rgba(50, 20, 80, 0.35);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 200, 0, 0.5);
+            border-radius: 40px;
+            padding: 14px 22px;
+            color: #ffe9aa;
+            font-weight: bold;
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 25px rgba(255, 180, 0, 0.3);
+        }
+
+        .menu-item:hover {
+            background: #ffb300;
+            color: #000;
+            border-color: #fff;
+            box-shadow: 0 0 50px #ffaa00, 0 0 100px rgba(200, 100, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* ===== ВЗРЫВ (частицы) ===== */
+        .particle {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: gold;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 100;
+            box-shadow: 0 0 25px #ffaa00, 0 0 10px #ffdd55, 0 0 40px #c27aff;
+            animation: particleBurst 0.9s ease-out forwards;
+        }
+
+        @keyframes particleBurst {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--dx), var(--dy)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Скрываем форму когда меню активно */
+        .login-card.hidden-form {
+            transform: scale(0.8);
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.5s;
+        }
+
+        .glitch-text {
+            animation: glitch 0.2s infinite;
+        }
+        @keyframes glitch {
+            0% {
+                transform: translate(1px, 1px);
+            }
+            25% {
+                transform: translate(-2px, -1px);
+            }
+            50% {
+                transform: translate(2px, -2px);
+            }
+            75% {
+                transform: translate(-1px, 2px);
+            }
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        /* ПОДСКАЗКА ВНИЗУ */
+        .hint-text {
+            color: rgba(200, 160, 255, 0.5);
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="scene" id="scene">
+        <!-- ФИОЛЕТОВЫЙ СВЕТ НА ФОНЕ -->
+        <div class="purple-glow"></div>
+        <div class="purple-glow-2"></div>
+
+        <!-- Форма логина -->
+        <div class="login-card" id="loginCard">
+            <div class="login-title">🔐 ДОСТУП</div>
+            <div class="input-group">
+                <label>Логин</label>
+                <input type="text" id="loginInput" placeholder="введите логин" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>Пароль</label>
+                <input type="password" id="passwordInput" placeholder="••••••••">
+            </div>
+            <div class="error-msg" id="errorMsg"></div>
+            <button class="login-btn" id="loginBtn">ВОЙТИ</button>
+            <div class="hint-text">подсказка: unicode / 123</div>
+        </div>
+
+        <!-- МЕНЮШКА (взрывается) -->
+        <div class="menu-container" id="menuContainer">
+            <div style="text-align:center; font-size:2rem; color:gold; margin-bottom:5px;">💥 МЕНЮ 💥</div>
+            <div class="menu-item">🌐 ПРОФИЛЬ</div>
+            <div class="menu-item">⚙️ НАСТРОЙКИ</div>
+            <div class="menu-item">📡 КОНСОЛЬ</div>
+            <div class="menu-item">🚀 ВЫХОД</div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Элементы
+            const loginCard = document.getElementById('loginCard');
+            const loginInput = document.getElementById('loginInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const loginBtn = document.getElementById('loginBtn');
+            const errorMsg = document.getElementById('errorMsg');
+            const menuContainer = document.getElementById('menuContainer');
+            const scene = document.getElementById('scene');
+
+            // Правильные креды
+            const VALID_LOGIN = "unicode";
+            const VALID_PASSWORD = "123";
+
+            let menuVisible = false;
+
+            // Функция создания частиц (взрыв меню)
+            function explodeMenu() {
+                if (!menuContainer.classList.contains('explode-active')) return;
+
+                const menuRect = menuContainer.getBoundingClientRect();
+                const centerX = menuRect.left + menuRect.width / 2;
+                const centerY = menuRect.top + menuRect.height / 2;
+
+                const particleCount = 50;
+
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+
+                    const angle = Math.random() * 2 * Math.PI;
+                    const distance = 100 + Math.random() * 200;
+                    const dx = Math.cos(angle) * distance;
+                    const dy = Math.sin(angle) * distance;
+
+                    particle.style.setProperty('--dx', dx + 'px');
+                    particle.style.setProperty('--dy', dy + 'px');
+                    particle.style.left = centerX + 'px';
+                    particle.style.top = centerY + 'px';
+                    particle.style.width = (6 + Math.random() * 20) + 'px';
+                    particle.style.height = particle.style.width;
+
+                    // Микс фиолетового и золотого
+                    const hue = Math.random() < 0.5 ? Math.random() * 40 + 40 : Math.random() * 40 + 270;
+                    particle.style.background = `hsl(${hue}, 90%, 65%)`;
+                    particle.style.boxShadow = `0 0 30px hsl(${hue}, 100%, 60%), 0 0 15px white`;
+                    particle.style.animationDuration = (0.5 + Math.random() * 1.0) + 's';
+
+                    scene.appendChild(particle);
+
+                    particle.addEventListener('animationend', () => {
+                        particle.remove();
+                    });
+                }
+
+                menuContainer.classList.add('glitch-text');
+                setTimeout(() => {
+                    menuContainer.classList.remove('glitch-text');
+                }, 250);
+
+                setTimeout(() => {
+                    menuContainer.classList.remove('explode-active');
+                    menuContainer.style.transition = '0.3s';
+                    menuVisible = false;
+                    loginCard.classList.remove('hidden-form');
+                }, 200);
+            }
+
+            function handleLogin() {
+                const loginValue = loginInput.value.trim();
+                const passwordValue = passwordInput.value.trim();
+
+                errorMsg.textContent = '';
+
+                if (loginValue === '' || passwordValue === '') {
+                    errorMsg.textContent = '⚠️ Заполни оба поля!';
+                    return;
+                }
+
+                if (loginValue === VALID_LOGIN && passwordValue === VALID_PASSWORD) {
+                    errorMsg.textContent = '';
+                    loginCard.classList.add('hidden-form');
+                    menuContainer.classList.add('explode-active');
+                    menuVisible = true;
+
+                    setTimeout(() => {
+                        explodeMenu();
+                    }, 350);
+                } else {
+                    if (loginValue !== VALID_LOGIN && passwordValue !== VALID_PASSWORD) {
+                        errorMsg.textContent = '❌ Неверный логин и пароль';
+                    } else if (loginValue !== VALID_LOGIN) {
+                        errorMsg.textContent = '❌ Неверный логин';
+                    } else if (passwordValue !== VALID_PASSWORD) {
+                        errorMsg.textContent = '❌ Неверный пароль';
+                    }
+
+                    loginCard.style.transform = 'translateX(6px)';
+                    setTimeout(() => { loginCard.style.transform = ''; }, 100);
+                    setTimeout(() => { loginCard.style.transform = 'translateX(-4px)'; }, 180);
+                    setTimeout(() => { loginCard.style.transform = ''; }, 260);
+                }
+            }
+
+            loginBtn.addEventListener('click', handleLogin);
+
+            passwordInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleLogin();
+            });
+            loginInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') passwordInput.focus();
+            });
+
+            menuContainer.addEventListener('click', (e) => {
+                if (menuVisible && e.target.classList.contains('menu-item')) {
+                    explodeMenu();
+                }
+            });
+
+            loginInput.addEventListener('input', () => { errorMsg.textContent = ''; });
+            passwordInput.addEventListener('input', () => { errorMsg.textContent = ''; });
+
+            console.log('💜 Фиолетовый свет активен. Логин: unicode, Пароль: 123.');
+        })();
+    </script>
+</body>
+</html>

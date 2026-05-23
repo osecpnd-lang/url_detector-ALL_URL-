@@ -1,0 +1,54 @@
+--------------------------------------------------
+
+ Пакет: Ether / IP / UDP 192.168.0.101:50528 > 239.255.255.250:ssdp / Raw
+Содержимое:
+M-SEARCH * HTTP/1.1
+HOST: 239.255.255.250:1900
+MAN: "ssdp:discover"
+MX: 1
+ST: urn:dial-multiscreen-org:service:dial:1
+USER-AGENT: Chromium/126.0.6478.183 Windows
+
+
+--------------------------------------------------
+
+ Пакет: Ether / IP / UDP 192.168.0.101:50528 > 239.255.255.250:ssdp / Raw
+Содержимое:
+M-SEARCH * HTTP/1.1
+HOST: 239.255.255.250:1900
+MAN: "ssdp:discover"
+MX: 1
+ST: urn:dial-multiscreen-org:service:dial:1
+USER-AGENT: Chromium/126.0.6478.183 Windows
+
+
+--------------------------------------------------
+
+ Пакет: Ether / IP / UDP 192.168.0.101:50528 > 239.255.255.250:ssdp / Raw
+Содержимое:
+M-SEARCH * HTTP/1.1
+HOST: 239.255.255.250:1900
+MAN: "ssdp:discover"
+MX: 1
+ST: urn:dial-multiscreen-org:service:dial:1
+USER-AGENT: Chromium/126.0.6478.183 Windows
+
+
+--------------------------------------------------
+
+ Пакет: Ether / IP / TCP 162.159.133.234:https > 192.168.0.101:52059 PA / Raw
+Содержимое:
+-Q"a`"LO.mV1}   *c(glvp
+--------------------------------------------------
+
+ Пакет: Ether / IP / UDP 192.168.0.101:50528 > 239.255.255.250:ssdp / Raw
+Содержимое:
+M-SEARCH * HTTP/1.1
+HOST: 239.255.255.250:1900
+MAN: "ssdp:discover"
+MX: 1
+ST: urn:dial-multiscreen-org:service:dial:1
+USER-AGENT: Chromium/126.0.6478.183 Windows
+
+
+trio, asyncssh, dpkt, 

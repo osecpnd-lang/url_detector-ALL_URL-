@@ -1,0 +1,680 @@
+1. ИМПОРТЫ (все возможные)
+python
+# Основные импорты
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.common.action_chains import ActionChains
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.alert import Alert
+from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
+from selenium.webdriver.common.proxy import Proxy, ProxyType
+from selenium.webdriver.remote.webdriver import WebDriver
+from selenium.webdriver.remote.webelement import WebElement
+from selenium.webdriver.chrome.options import Options as ChromeOptions
+from selenium.webdriver.chrome.service import Service as ChromeService
+from selenium.webdriver.firefox.options import Options as FirefoxOptions
+from selenium.webdriver.firefox.service import Service as FirefoxService
+from selenium.webdriver.edge.options import Options as EdgeOptions
+from selenium.webdriver.edge.service import Service as EdgeService
+from selenium.webdriver.safari.options import Options as SafariOptions
+from selenium.webdriver.support.select import Select
+from selenium.common.exceptions import *
+2. ИНИЦИАЛИЗАЦИЯ ДРАЙВЕРОВ
+python
+# Простая инициализация
+driver = webdriver.Chrome()
+driver = webdriver.Firefox()
+driver = webdriver.Edge()
+driver = webdriver.Safari()
+driver = webdriver.Ie()  # Internet Explorer
+driver = webdriver.Opera()
+
+# С указанием пути к драйверу
+from selenium.webdriver.chrome.service import Service
+service = Service(executable_path='/path/to/chromedriver')
+driver = webdriver.Chrome(service=service)
+
+# С опциями
+options = webdriver.ChromeOptions()
+driver = webdriver.Chrome(options=options)
+
+# С профилем пользователя
+options.add_argument('user-data-dir=/path/to/profile')
+3. ОПЦИИ БРАУЗЕРА (Chrome) - ВСЕ
+python
+options = webdriver.ChromeOptions()
+
+# Режимы запуска
+options.add_argument('--headless')  # безголовый режим (без GUI)
+options.add_argument('--headless=new')  # новый безголовый режим
+options.add_argument('--headless=old')  # старый безголовый режим
+
+# Режимы окна
+options.add_argument('--start-maximized')  # развернуть на весь экран
+options.add_argument('--start-fullscreen')  # полноэкранный режим
+options.add_argument('--kiosk')  # киоск-режим
+options.add_argument('--window-size=1920,1080')  # задать размер окна
+options.add_argument('--window-position=100,100')  # задать позицию окна
+
+# Режимы инкогнито/приватности
+options.add_argument('--incognito')  # режим инкогнито
+options.add_argument('--private')  # приватный режим
+
+# Отключение функций
+options.add_argument('--no-sandbox')  # отключить песочницу (для Linux/контейнеров)
+options.add_argument('--disable-dev-shm-usage')  # отключить использование /dev/shm
+options.add_argument('--disable-gpu')  # отключить GPU (устарело, но используется для Windows)
+options.add_argument('--disable-software-rasterizer')  # отключить программный растеризатор
+options.add_argument('--disable-extensions')  # отключить расширения
+options.add_argument('--disable-popup-blocking')  # отключить блокировку всплывающих окон
+options.add_argument('--disable-notifications')  # отключить уведомления
+options.add_argument('--disable-web-security')  # отключить веб-безопасность (CORS)
+options.add_argument('--disable-infobars')  # отключить информационные панели
+options.add_argument('--disable-blink-features=AutomationControlled')  # скрыть автоматизацию
+options.add_argument('--disable-logging')  # отключить логирование
+options.add_argument('--disable-background-networking')  # отключить фоновые сетевые операции
+options.add_argument('--disable-background-timer-throttling')  # отключить ограничение фоновых таймеров
+options.add_argument('--disable-backgrounding-occluded-windows')  # отключить фоновые окна
+options.add_argument('--disable-breakpad')  # отключить отправку отчетов об ошибках
+options.add_argument('--disable-client-side-phishing-detection')  # отключить фишинг
+options.add_argument('--disable-component-extensions-with-background-pages')
+options.add_argument('--disable-crash-reporter')  # отключить репортер ошибок
+options.add_argument('--disable-default-apps')  # отключить приложения по умолчанию
+options.add_argument('--disable-domain-reliability')  # отключить надежность домена
+options.add_argument('--disable-features=TranslateUI')  # отключить перевод
+options.add_argument('--disable-hang-monitor')  # отключить мониторинг зависаний
+options.add_argument('--disable-ipc-flooding-protection')  # отключить защиту от flooding IPC
+options.add_argument('--disable-prompt-on-repost')  # отключить запрос при повторной отправке
+options.add_argument('--disable-renderer-backgrounding')  # отключить фоновый рендеринг
+options.add_argument('--disable-setuid-sandbox')  # отключить setuid песочницу
+options.add_argument('--disable-sync')  # отключить синхронизацию
+options.add_argument('--disable-translate')  # отключить перевод
+options.add_argument('--disable-webgl')  # отключить WebGL
+
+# Включение функций
+options.add_argument('--enable-javascript')  # включить JavaScript (включен по умолчанию)
+options.add_argument('--enable-logging')  # включить логирование
+options.add_argument('--enable-automation')  # включить автоматизацию
+options.add_argument('--enable-features=NetworkService,NetworkServiceInProcess')  # включить функции
+
+# Настройки памяти и производительности
+options.add_argument('--memory-pressure-off')  # отключить контроль памяти
+options.add_argument('--max_old_space_size=512')  # максимальный размер памяти
+options.add_argument('--js-flags="--max-old-space-size=512"')  # флаги JS
+
+# Настройки прокси
+options.add_argument('--proxy-server=http://proxy:8080')  # установка прокси
+options.add_argument('--proxy-bypass-list=localhost')  # исключения для прокси
+options.add_argument('--no-proxy-server')  # отключить прокси
+
+# Настройки SSL/сертификатов
+options.add_argument('--ignore-certificate-errors')  # игнорировать ошибки сертификатов
+options.add_argument('--ignore-ssl-errors')  # игнорировать SSL ошибки
+options.add_argument('--allow-insecure-localhost')  # разрешить небезопасный localhost
+options.add_argument('--ssl-version-max=tls1.2')  # максимальная версия SSL
+
+# Настройки автозаполнения
+options.add_argument('--disable-save-password-bubble')  # отключить сохранение паролей
+options.add_argument('--disable-autofill-keyboard-access-view')  # отключить автозаполнение
+
+# Настройки медиа
+options.add_argument('--autoplay-policy=no-user-gesture-required')  # разрешить автовоспроизведение
+options.add_argument('--use-fake-device-for-media-stream')  # использовать фейковые медиа-устройства
+options.add_argument('--use-fake-ui-for-media-stream')  # использовать фейковый UI для медиа
+
+# Настройки скачивания
+prefs = {
+    "download.default_directory": "/path/to/download",  # папка загрузки
+    "download.prompt_for_download": False,  # отключить запрос при загрузке
+    "download.directory_upgrade": True,  # обновлять директорию
+    "safebrowsing.enabled": True,  # включить безопасный просмотр
+    "profile.default_content_settings.popups": 0,  # отключить всплывающие окна
+    "profile.default_content_setting_values.automatic_downloads": 1  # разрешить автоматические загрузки
+}
+options.add_experimental_option("prefs", prefs)
+
+# Настройки для обхода детекции автоматизации
+options.add_argument('--disable-blink-features=AutomationControlled')
+options.add_experimental_option('excludeSwitches', ['enable-automation'])
+options.add_experimental_option('useAutomationExtension', False)
+
+# Настройки для мобильной эмуляции
+mobile_emulation = {
+    "deviceMetrics": {"width": 375, "height": 812, "pixelRatio": 3.0},
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0 Mobile/15E148 Safari/604.1"
+}
+options.add_experimental_option("mobileEmulation", mobile_emulation)
+
+# Прочие настройки
+options.add_argument('--lang=en')  # установка языка
+options.add_argument('--user-agent="Custom User Agent"')  # установка User-Agent
+options.add_argument('--remote-debugging-port=9222')  # порт для отладки
+options.add_argument('--remote-debugging-address=0.0.0.0')  # адрес для отладки
+options.binary_location = '/path/to/chrome'  # путь к бинарному файлу Chrome
+4. НАВИГАЦИЯ И УПРАВЛЕНИЕ ОКНОМ
+python
+# Навигация по URL
+driver.get("https://example.com")
+driver.get("https://google.com")  # перейти на другой URL
+driver.back()  # назад в истории
+driver.forward()  # вперед в истории
+driver.refresh()  # обновить страницу
+
+# Управление окном
+driver.maximize_window()  # развернуть окно
+driver.minimize_window()  # свернуть окно
+driver.fullscreen_window()  # полноэкранный режим
+driver.set_window_size(1024, 768)  # установить размер
+driver.set_window_position(100, 100)  # установить позицию
+driver.get_window_size()  # получить размер окна
+driver.get_window_position()  # получить позицию окна
+driver.get_window_rect()  # получить прямоугольник окна
+driver.set_window_rect(x=100, y=100, width=800, height=600)  # установить прямоугольник
+
+# Работа с вкладками
+driver.current_window_handle  # получить текущую вкладку
+driver.window_handles  # получить все вкладки
+driver.switch_to.window(driver.window_handles[0])  # переключиться на вкладку по индексу
+driver.switch_to.window(driver.window_handles[-1])  # переключиться на последнюю вкладку
+driver.close()  # закрыть текущую вкладку
+driver.quit()  # закрыть весь браузер
+
+# Открытие новой вкладки
+driver.execute_script("window.open('');")  # открыть пустую вкладку
+driver.execute_script("window.open('https://example.com');")  # открыть вкладку с URL
+driver.switch_to.new_window('tab')  # новая вкладка (Selenium 4)
+driver.switch_to.new_window('window')  # новое окно (Selenium 4)
+
+# Получение информации о странице
+driver.current_url  # текущий URL
+driver.title  # заголовок страницы
+driver.page_source  # HTML код страницы
+driver.name  # имя браузера
+
+# Скриншоты
+driver.save_screenshot('screenshot.png')  # сохранить скриншот
+driver.get_screenshot_as_file('screenshot.png')  # сохранить скриншот (аналогично)
+driver.get_screenshot_as_base64()  # получить скриншот в base64
+driver.get_screenshot_as_png()  # получить скриншот в PNG байтах
+
+# Скриншот элемента
+element = driver.find_element(By.ID, "element-id")
+element.screenshot('element.png')  # скриншот конкретного элемента
+element.screenshot_as_png  # скриншот элемента в PNG байтах
+element.screenshot_as_base64  # скриншот элемента в base64
+5. ПОИСК ЭЛЕМЕНТОВ
+python
+# Стратегии поиска (By)
+from selenium.webdriver.common.by import By
+
+# Одиночные элементы
+driver.find_element(By.ID, "element-id")  # по ID
+driver.find_element(By.NAME, "element-name")  # по атрибуту name
+driver.find_element(By.CLASS_NAME, "element-class")  # по классу
+driver.find_element(By.TAG_NAME, "div")  # по тегу
+driver.find_element(By.LINK_TEXT, "Click here")  # по полному тексту ссылки
+driver.find_element(By.PARTIAL_LINK_TEXT, "Click")  # по части текста ссылки
+driver.find_element(By.CSS_SELECTOR, "#id .class")  # по CSS селектору
+driver.find_element(By.XPATH, "//div[@id='test']")  # по XPath
+
+# Множественные элементы (возвращают список)
+driver.find_elements(By.ID, "element-id")
+driver.find_elements(By.NAME, "element-name")
+driver.find_elements(By.CLASS_NAME, "element-class")
+driver.find_elements(By.TAG_NAME, "div")
+driver.find_elements(By.LINK_TEXT, "Click here")
+driver.find_elements(By.PARTIAL_LINK_TEXT, "Click")
+driver.find_elements(By.CSS_SELECTOR, "#id .class")
+driver.find_elements(By.XPATH, "//div[@id='test']")
+
+# Поиск внутри элемента
+parent_element = driver.find_element(By.ID, "parent")
+child_element = parent_element.find_element(By.CLASS_NAME, "child")
+child_elements = parent_element.find_elements(By.TAG_NAME, "span")
+
+# Альтернативный синтаксис (старый, но работает)
+driver.find_element_by_id("element-id")
+driver.find_element_by_name("element-name")
+driver.find_element_by_class_name("element-class")
+driver.find_element_by_tag_name("div")
+driver.find_element_by_link_text("Click here")
+driver.find_element_by_partial_link_text("Click")
+driver.find_element_by_css_selector("#id .class")
+driver.find_element_by_xpath("//div[@id='test']")
+6. ДЕЙСТВИЯ С ЭЛЕМЕНТАМИ
+python
+element = driver.find_element(By.ID, "some-id")
+
+# Клики
+element.click()  # одиночный клик
+element.click()  # для двойного клика используйте ActionChains (см. ниже)
+
+# Ввод текста
+element.send_keys("text to enter")  # ввести текст
+element.send_keys(Keys.RETURN)  # нажать Enter
+element.send_keys(Keys.ENTER)  # нажать Enter (альтернатива)
+element.send_keys(Keys.TAB)  # нажать Tab
+element.send_keys(Keys.BACKSPACE)  # нажать Backspace
+element.send_keys(Keys.SPACE)  # нажать Пробел
+element.send_keys(Keys.ARROW_DOWN)  # стрелка вниз
+element.send_keys(Keys.ARROW_UP)  # стрелка вверх
+element.send_keys(Keys.ARROW_LEFT)  # стрелка влево
+element.send_keys(Keys.ARROW_RIGHT)  # стрелка вправо
+element.send_keys(Keys.CONTROL, 'a')  # Ctrl+A (выделить всё)
+element.send_keys(Keys.CONTROL, 'c')  # Ctrl+C (копировать)
+element.send_keys(Keys.CONTROL, 'v')  # Ctrl+V (вставить)
+element.send_keys(Keys.CONTROL, 'x')  # Ctrl+X (вырезать)
+element.send_keys(Keys.COMMAND, 'a')  # Cmd+A (для Mac)
+element.send_keys(Keys.ESCAPE)  # Escape
+element.send_keys(Keys.F1)  # F1
+element.send_keys(Keys.F5)  # F5 (обновить)
+
+# Очистка
+element.clear()  # очистить поле ввода
+
+# Получение информации
+element.text  # текст элемента
+element.tag_name  # имя тега
+element.get_attribute("class")  # получить атрибут
+element.get_attribute("href")  # получить href
+element.get_attribute("value")  # получить значение
+element.get_property("value")  # получить свойство
+element.get_dom_attribute("class")  # получить DOM атрибут (Selenium 4)
+element.value_of_css_property("color")  # получить CSS свойство
+element.size  # размер элемента {'width': 100, 'height': 50}
+element.location  # позиция элемента {'x': 10, 'y': 20}
+element.location_once_scrolled_into_view  # позиция после скролла
+element.rect  # прямоугольник элемента {'x': 10, 'y': 20, 'width': 100, 'height': 50}
+element.is_displayed()  # виден ли элемент
+element.is_enabled()  # доступен ли элемент
+element.is_selected()  # выбран ли элемент (для checkbox/radio)
+element.screenshot('element.png')  # скриншот элемента
+
+# Проверки
+if element.is_enabled():
+    element.click()
+    
+if element.is_displayed():
+    element.send_keys("text")
+    
+if element.is_selected():
+    print("Checkbox выбран")
+7. ACTIONCHAINS (сложные действия)
+python
+from selenium.webdriver.common.action_chains import ActionChains
+
+actions = ActionChains(driver)
+
+# Клики
+actions.click(element)  # кликнуть на элемент
+actions.double_click(element)  # двойной клик
+actions.context_click(element)  # клик правой кнопкой
+actions.click_and_hold(element)  # нажать и удерживать
+actions.release()  # отпустить
+actions.release(element)  # отпустить на элементе
+
+# Движения
+actions.move_to_element(element)  # навести курсор на элемент
+actions.move_to_element_with_offset(element, 10, 20)  # навести с смещением
+actions.move_by_offset(100, 200)  # переместить курсор на координаты
+actions.drag_and_drop(source, target)  # перетащить элемент
+actions.drag_and_drop_by_offset(source, 100, 50)  # перетащить с смещением
+
+# Работа с клавиатурой
+actions.key_down(Keys.CONTROL)  # зажать клавишу
+actions.key_up(Keys.CONTROL)  # отпустить клавишу
+actions.send_keys("text")  # отправить текст
+actions.send_keys_to_element(element, "text")  # отправить текст элементу
+
+# Выполнение
+actions.perform()  # выполнить все накопленные действия
+
+# Примеры
+ActionChains(driver).move_to_element(element).click().perform()  # навести и кликнуть
+ActionChains(driver).drag_and_drop(source, target).perform()  # перетащить
+ActionChains(driver).double_click(element).perform()  # двойной клик
+ActionChains(driver).context_click(element).perform()  # правый клик
+ActionChains(driver).key_down(Keys.CONTROL).click(element).key_up(Keys.CONTROL).perform()  # Ctrl+клик
+8. ОЖИДАНИЯ (Waits)
+python
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+# Неявное ожидание (глобальное)
+driver.implicitly_wait(10)  # ждать до 10 секунд перед поиском элементов
+
+# Явное ожидание
+wait = WebDriverWait(driver, 10)  # максимум 10 секунд
+wait = WebDriverWait(driver, 10, poll_frequency=0.5)  # с интервалом опроса 0.5 сек
+wait = WebDriverWait(driver, 10, ignored_exceptions=[NoSuchElementException])  # игнорировать исключения
+
+# Основные expected conditions
+wait.until(EC.presence_of_element_located((By.ID, "element-id")))  # элемент присутствует в DOM
+wait.until(EC.visibility_of_element_located((By.ID, "element-id")))  # элемент видим
+wait.until(EC.element_to_be_clickable((By.ID, "element-id")))  # элемент кликабелен
+wait.until(EC.element_to_be_selected(element))  # элемент выбран
+wait.until(EC.text_to_be_present_in_element((By.ID, "id"), "text"))  # текст присутствует
+wait.until(EC.text_to_be_present_in_element_value((By.ID, "id"), "text"))  # значение содержит текст
+wait.until(EC.title_contains("Title"))  # заголовок содержит
+wait.until(EC.title_is("Exact Title"))  # точный заголовок
+wait.until(EC.url_contains("example"))  # URL содержит
+wait.until(EC.url_to_be("https://example.com"))  # точный URL
+wait.until(EC.url_changes("https://old.com"))  # URL изменился
+wait.until(EC.alert_is_present())  # появилось alert окно
+wait.until(EC.frame_to_be_available_and_switch_to_it("frame-id"))  # фрейм доступен
+wait.until(EC.invisibility_of_element_located((By.ID, "id")))  # элемент невидим
+wait.until(EC.presence_of_all_elements_located((By.CLASS_NAME, "class")))  # все элементы присутствуют
+wait.until(EC.visibility_of_any_elements_located((By.CLASS_NAME, "class")))  # любые видимые элементы
+wait.until(EC.visibility_of(element))  # элемент видим
+wait.until(EC.staleness_of(element))  # элемент устарел (удален из DOM)
+wait.until(EC.new_window_is_opened(driver.window_handles))  # открыто новое окно
+wait.until(EC.number_of_windows_to_be(2))  # количество окон равно 2
+
+# Комбинированные условия
+wait.until(EC.and_(EC.visibility_of_element_located((By.ID, "id")), 
+                   EC.element_to_be_clickable((By.ID, "id"))))  # И
+wait.until(EC.or_(EC.visibility_of_element_located((By.ID, "id1")),
+                  EC.visibility_of_element_located((By.ID, "id2"))))  # ИЛИ
+wait.until(EC.not_(EC.visibility_of_element_located((By.ID, "id"))))  # НЕ
+
+# Свои условия
+def element_has_css_class(element, class_name):
+    return lambda driver: class_name in element.get_attribute("class")
+
+wait.until(element_has_css_class(element, "active"))
+
+# Page load timeout
+driver.set_page_load_timeout(30)  # таймаут загрузки страницы
+driver.set_script_timeout(30)  # таймаут выполнения скриптов
+9. РАБОТА С ALERT/ПОДСКАЗКАМИ
+python
+from selenium.webdriver.common.alert import Alert
+
+# Переключение на alert
+alert = driver.switch_to.alert
+alert = Alert(driver)  # альтернативный способ
+
+# Действия с alert
+alert.text  # получить текст alert
+alert.accept()  # нажать OK
+alert.dismiss()  # нажать Cancel
+alert.send_keys("text")  # ввести текст (для prompt)
+
+# Проверка наличия alert
+try:
+    alert = driver.switch_to.alert
+    alert.accept()
+except NoAlertPresentException:
+    print("Alert не найден")
+
+# Работа с native browser dialogs (до Selenium 4)
+driver.switch_to.alert  # для alert, confirm, prompt
+10. РАБОТА С ФРЕЙМАМИ (IFrame)
+python
+# Переключение на фрейм
+driver.switch_to.frame("frame-name")  # по имени
+driver.switch_to.frame("frame-id")  # по ID
+driver.switch_to.frame(0)  # по индексу
+driver.switch_to.frame(frame_element)  # по элементу
+
+# Переключение на родительский фрейм
+driver.switch_to.parent_frame()
+
+# Переключение на основной контент
+driver.switch_to.default_content()
+
+# Поиск элементов во фрейме
+driver.switch_to.frame("iframe")
+element = driver.find_element(By.ID, "element-in-iframe")
+driver.switch_to.default_content()  # вернуться обратно
+11. РАБОТА С ОКНАМИ И ВКЛАДКАМИ
+python
+# Получение информации
+main_window = driver.current_window_handle
+all_windows = driver.window_handles
+
+# Переключение
+driver.switch_to.window(all_windows[0])  # на первое окно
+driver.switch_to.window(all_windows[1])  # на второе окно
+driver.switch_to.window(all_windows[-1])  # на последнее окно
+
+# Закрытие
+driver.close()  # закрыть текущее окно/вкладку
+driver.quit()  # закрыть все окна и завершить сессию
+
+# Открытие новых окон (Selenium 4)
+driver.switch_to.new_window('tab')  # новая вкладка
+driver.switch_to.new_window('window')  # новое окно
+
+# Цикл по всем окнам
+for handle in driver.window_handles:
+    driver.switch_to.window(handle)
+    print(driver.title)
+12. JAVASCRIPT EXECUTION
+python
+# Выполнение JavaScript
+driver.execute_script("return document.title")  # получить заголовок
+driver.execute_script("arguments[0].scrollIntoView();", element)  # прокрутить к элементу
+driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")  # прокрутить вниз
+driver.execute_script("window.scrollTo(0, 0);")  # прокрутить вверх
+driver.execute_script("arguments[0].style.border='3px solid red'", element)  # выделить элемент
+
+# Асинхронный JavaScript
+script = """
+    var callback = arguments[arguments.length - 1];
+    setTimeout(function() {
+        callback("Done");
+    }, 3000);
+"""
+result = driver.execute_async_script(script)  # выполнить асинхронно
+
+# Изменение атрибутов
+driver.execute_script("arguments[0].setAttribute('style', 'display: block;')", element)
+driver.execute_script("arguments[0].value = 'new value'", input_element)
+
+# Получение значений
+value = driver.execute_script("return arguments[0].value", element)
+inner_html = driver.execute_script("return arguments[0].innerHTML", element)
+outer_html = driver.execute_script("return arguments[0].outerHTML", element)
+
+# Работа с localStorage и sessionStorage
+driver.execute_script("localStorage.setItem('key', 'value');")
+value = driver.execute_script("return localStorage.getItem('key');")
+driver.execute_script("localStorage.removeItem('key');")
+driver.execute_script("localStorage.clear();")
+13. COOKIES
+python
+# Получение cookies
+driver.get_cookies()  # получить все cookies
+driver.get_cookie("cookie_name")  # получить конкретную cookie
+
+# Добавление cookies
+driver.add_cookie({"name": "test", "value": "value"})
+driver.add_cookie({
+    "name": "test2",
+    "value": "value2",
+    "domain": "example.com",
+    "path": "/",
+    "expiry": 1234567890,  # timestamp
+    "secure": True,
+    "httpOnly": True
+})
+
+# Удаление cookies
+driver.delete_cookie("cookie_name")  # удалить конкретную
+driver.delete_all_cookies()  # удалить все cookies
+
+# Сохранение cookies в файл
+import pickle
+pickle.dump(driver.get_cookies(), open("cookies.pkl", "wb"))
+
+# Загрузка cookies из файла
+cookies = pickle.load(open("cookies.pkl", "rb"))
+for cookie in cookies:
+    driver.add_cookie(cookie)
+14. SELECT (ВЫПАДАЮЩИЕ СПИСКИ)
+python
+from selenium.webdriver.support.select import Select
+
+# Инициализация
+select_element = driver.find_element(By.ID, "dropdown")
+select = Select(select_element)
+
+# Получение информации
+select.options  # все опции
+select.all_selected_options  # все выбранные опции
+select.first_selected_option  # первая выбранная опция
+
+# Выбор по видимому тексту
+select.select_by_visible_text("Option 1")
+
+# Выбор по значению (value атрибуту)
+select.select_by_value("value1")
+
+# Выбор по индексу
+select.select_by_index(0)  # первый элемент
+
+# Отмена выбора
+select.deselect_all()  # снять все выделения (для multiple select)
+select.deselect_by_visible_text("Option 1")
+select.deselect_by_value("value1")
+select.deselect_by_index(0)
+
+# Проверка
+if select.is_multiple:
+    print("Это multiple select")
+
+# Работа с обычным select без Select класса
+driver.find_element(By.ID, "dropdown").find_element(By.CSS_SELECTOR, "option[value='value1']").click()
+15. РАБОТА С ФАЙЛАМИ
+python
+# Загрузка файла
+file_input = driver.find_element(By.ID, "file-upload")
+file_input.send_keys("/path/to/file.txt")  # полный путь к файлу
+
+# Множественные файлы
+file_input.send_keys("/path/to/file1.txt\n/path/to/file2.txt")
+
+# Скачивание файлов (настройка в опциях)
+options = webdriver.ChromeOptions()
+prefs = {
+    "download.default_directory": "/download/path",
+    "download.prompt_for_download": False,
+    "download.directory_upgrade": True,
+    "safebrowsing.enabled": True
+}
+options.add_experimental_option("prefs", prefs)
+driver = webdriver.Chrome(options=options)
+16. РАБОТА С ТАБЛИЦАМИ
+python
+# Пример работы с таблицей
+table = driver.find_element(By.ID, "table-id")
+rows = table.find_elements(By.TAG_NAME, "tr")
+
+for row in rows:
+    cells = row.find_elements(By.TAG_NAME, "td")
+    for cell in cells:
+        print(cell.text)
+
+# Получение конкретной ячейки
+cell = driver.find_element(By.XPATH, "//table[@id='table-id']/tbody/tr[2]/td[3]")
+print(cell.text)
+
+# Работа с заголовками
+headers = driver.find_elements(By.XPATH, "//table[@id='table-id']/thead/tr/th")
+header_texts = [header.text for header in headers]
+17. РАБОТА С КЛАВИАТУРОЙ (Keys)
+python
+from selenium.webdriver.common.keys import Keys
+
+# Все доступные клавиши
+Keys.ENTER  # Enter
+Keys.RETURN  # Return (аналог Enter)
+Keys.TAB  # Tab
+Keys.SPACE  # Пробел
+Keys.BACKSPACE  # Backspace
+Keys.DELETE  # Delete
+Keys.ESCAPE  # Escape
+Keys.CONTROL  # Ctrl
+Keys.ALT  # Alt
+Keys.SHIFT  # Shift
+Keys.COMMAND  # Command (Mac)
+Keys.ARROW_UP  # Стрелка вверх
+Keys.ARROW_DOWN  # Стрелка вниз
+Keys.ARROW_LEFT  # Стрелка влево
+Keys.ARROW_RIGHT  # Стрелка вправо
+Keys.HOME  # Home
+Keys.END  # End
+Keys.PAGE_UP  # Page Up
+Keys.PAGE_DOWN  # Page Down
+Keys.INSERT  # Insert
+Keys.F1  # F1
+Keys.F2  # F2
+Keys.F3  # F3
+Keys.F4  # F4
+Keys.F5  # F5
+Keys.F6  # F6
+Keys.F7  # F7
+Keys.F8  # F8
+Keys.F9  # F9
+Keys.F10  # F10
+Keys.F11  # F11
+Keys.F12  # F12
+
+# Комбинации клавиш
+element.send_keys(Keys.CONTROL, 'a')  # Ctrl+A
+element.send_keys(Keys.CONTROL, 'c')  # Ctrl+C
+element.send_keys(Keys.CONTROL, 'v')  # Ctrl+V
+element.send_keys(Keys.CONTROL, 'x')  # Ctrl+X
+element.send_keys(Keys.CONTROL, 'z')  # Ctrl+Z
+element.send_keys(Keys.CONTROL, 'y')  # Ctrl+Y
+element.send_keys(Keys.COMMAND, 'a')  # Cmd+A (Mac)
+18. EXCEPTIONS (ИСКЛЮЧЕНИЯ)
+python
+from selenium.common.exceptions import *
+
+try:
+    element = driver.find_element(By.ID, "non-existent")
+except NoSuchElementException:
+    print("Элемент не найден")
+except TimeoutException:
+    print("Таймаут ожидания")
+except ElementNotVisibleException:
+    print("Элемент не видим")
+except ElementNotInteractableException:
+    print("Элемент недоступен для взаимодействия")
+except StaleElementReferenceException:
+    print("Элемент устарел (был удален или обновлен)")
+except WebDriverException:
+    print("Общая ошибка WebDriver")
+except InvalidSelectorException:
+    print("Неверный селектор")
+except InvalidElementStateException:
+    print("Неверное состояние элемента")
+except ElementClickInterceptedException:
+    print("Клик перехвачен другим элементом")
+except NoSuchFrameException:
+    print("Фрейм не найден")
+except NoSuchWindowException:
+    print("Окно не найдено")
+except NoAlertPresentException:
+    print("Alert не найден")
+except JavascriptException:
+    print("Ошибка выполнения JavaScript")
+except SessionNotCreatedException:
+    print("Сессия не создана")
+except MoveTargetOutOfBoundsException:
+    print("Цель перемещения за пределами экрана")
+except UnexpectedAlertPresentException:
+    print("Неожиданное появление alert")
+
+# Полный список всех исключений
+# WebDriverException (базовое)
+#   ├── InvalidSwitchToTargetException
+#   ├── NoSuchFrameException
+#   ├── NoSuchWindowException
+#   ├── NoSuchElementException
+#   ├── NoSuchAttributeException
+#

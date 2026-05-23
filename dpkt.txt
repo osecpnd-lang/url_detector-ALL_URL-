@@ -1,0 +1,63 @@
+📦 Установка и чтение PCAP (Место преступления)
+Для начала работы с готовыми данными достаточно открыть файл и создать ридер. Файл читается побайтово, а ридер отдает кортежи: временная метка и сырые данные пакета .
+
+Команда	Что делает
+pip install dpkt	Установка единственной нужной библиотеки.
+with open('capture.pcap', 'rb') as f:	Открыть файл с трафиком.
+pcap = dpkt.pcap.Reader(f)	Создать "читалку" для PCAP.
+for timestamp, buf in pcap:	Главный цикл: идем по каждому пакету в файле. buf — сырая строка байтов, которую дальше разбираем .
+🎭 Послойный "допрос" пакета (Парсинг)
+Пакет — как матрешка. Нужно последовательно "распаковывать" слои, проверяя содержимое через isinstance() .
+
+Команда / Конструкция	Что происходит
+eth = dpkt.ethernet.Ethernet(buf)	Снимаем Ethernet-заголовок. Внутри появляются поля eth.src, eth.dst, eth.type.
+ip = eth.data	Достаем "начинку" Ethernet-кадра.
+if not isinstance(ip, dpkt.ip.IP): continue	Фильтр. Если это не IP-пакет (например, ARP), пропускаем. Работаем только с IP .
+tcp = ip.data	Если isinstance(ip.data, dpkt.tcp.TCP), забираем TCP-сегмент.
+http = dpkt.http.Request(tcp.data)	Верхний уровень. Пытаемся представить данные как HTTP-запрос. Если структура не подходит — вылетит NeedData или UnpackError .
+📊 Поля боя: что можно вытащить
+После разбора по слоям получаем доступ к атрибутам.
+
+Уровень	Атрибуты
+Ethernet	eth.src, eth.dst — MAC-адреса. eth.type — тип (2048 для IPv4) .
+IP	ip.src, ip.dst — IP-адреса. ip.ttl — время жизни. ip.off и битовые маски (IP_DF, IP_MF) для флагов фрагментации .
+TCP	tcp.sport, tcp.dport — порты. tcp.seq, tcp.ack — номера последовательности. tcp.flags — флаги (SYN, ACK, PSH и т.д.).
+HTTP (внутри TCP)	request.method (GET/POST), request.uri (путь), request.headers (словарь заголовков) .
+📝 Практический "слепок" кода (Пример из документации)
+Вот так выглядит типичный анализатор HTTP-трафика, который фильтрует только то, что нужно :
+
+python
+import dpkt
+import datetime
+from dpkt.utils import mac_to_str, inet_to_str
+
+def print_http_requests(pcap):
+    for timestamp, buf in pcap:
+        eth = dpkt.ethernet.Ethernet(buf)
+        
+        # 1. Фильтр: Только IP и только TCP
+        if not isinstance(eth.data, dpkt.ip.IP):
+            continue
+        ip = eth.data
+        if not isinstance(ip.data, dpkt.tcp.TCP):
+            continue
+            
+        tcp = ip.data
+
+        # 2. Пытаемся распарсить HTTP
+        try:
+            request = dpkt.http.Request(tcp.data)
+        except (dpkt.dpkt.NeedData, dpkt.dpkt.UnpackError):
+            continue # Не HTTP или неполный запрос
+
+        # 3. Вывод добытой информации
+        print(f'[+] Найден HTTP-запрос: {request.method} {request.uri}')
+        print(f'    User-Agent: {request.headers.get("user-agent")}')
+⚠️ Особенности и подводные камни
+Фрагментация: HTTP-запрос может не влезть в один TCP-сегмент. dpkt разбирает только то, что влезло в tcp.data одного пакета. Для сборки полных потоков нужны более тяжелые инструменты (например, chains) .
+
+Формат PCAP: dpkt понимает стандартный PCAP, но есть еще PCAP-NG, с которым тоже умеет работать через dpkt.pcapng .
+
+Создание парсеров: Если нужно разобрать экзотический протокол, можно унаследоваться от dpkt.Packet и описать структуру заголовка через __hdr__ .
+
+В общем, это отличный выбор, когда нужно быстро разобрать дамп трафика на части или написать утилиту для поиска аномалий в пакетах.
